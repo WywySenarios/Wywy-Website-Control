@@ -11,7 +11,7 @@ The operator machine needs to be set up with the `wywy-dotfiles` repo. It is ass
 For your homelab setup:
 
 - Multiple computers to run Proxmox VE
-- Preferrably a dedicated router
+- A dedicated router
 
 ## Usage
 
@@ -23,7 +23,7 @@ For your homelab setup:
 
 4. Gain SSH access with public key authentication to your OpenWRT router
 
-5. Reserve your IP address as expected by `config/base/network.yaml`
+5. Configure your router settings inside this repository.
 
 6. Install the Ansible toolchain:
 
