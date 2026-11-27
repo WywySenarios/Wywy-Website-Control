@@ -51,14 +51,6 @@ Ansible configuration lives in `ansible/inventory/<env>/group_vars/` as plain `*
 
 ## Known Issues
 
-Jenkins images playbook fails to resolve registry.internal. Currently /etc/hosts manual workaround is needed.
-
-kubectl does not work unless k8s-api.internal is manually defined in /etc/hosts.
-
-Some playbooks (particularily those generating certs) will ask for sudo password and this is not documented.
-
-Proxmox/cloud managed /etc/hosts blocks may override Ansible blocks. Outside-of-cluster DNS needs to happen soon.
-
 Postgres traffic is unencrypted. Clients authenticate with SCRAM, which protects the password, but queries and results travel in plaintext on the LAN. TLS is not configured.
 
 @TODO remove transitional cloudflare secrets
