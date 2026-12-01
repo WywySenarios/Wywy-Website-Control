@@ -67,7 +67,6 @@ properties:
   openwrt_operator_source:
     type: string
     description: Operator IPv4 address rendered from config/base/network.yaml.
-    pattern: '^([0-9]{1,3}\.){3}[0-9]{1,3}$'
   proxmox_template_image:
     type: object
     additionalProperties: false
