@@ -34,3 +34,9 @@ repos:
         language: system
         pass_filenames: false
         files: *ansible-files
+      - id: ansible-pytest
+        name: pytest
+        entry: scripts/tests/ansible/pytest.sh
+        language: system
+        pass_filenames: false
+        files: &pytest-files ^(ansible/|config/|terraform/|scripts/tests/ansible)
