@@ -11,8 +11,6 @@ required:
   - k8s_pod_cidr
   - k8s_api_hostname
   - k8s_api_vip
-  - proxmox_sdn_zone
-  - proxmox_sdn_vnet
   - proxmox_sdn_vlan_id
   - proxmox_sdn_subnet
   - proxmox_sdn_gateway
@@ -44,14 +42,6 @@ properties:
     description: >-
       Kubernetes API VIP rendered from
       config/base/network.yaml's kubernetes.api_vip.
-  proxmox_sdn_zone:
-    type: string
-    description: Proxmox SDN zone name for the VM VLAN.
-    pattern: "^[a-z][a-z0-9-]*$"
-  proxmox_sdn_vnet:
-    type: string
-    description: Proxmox SDN VNet name for the VM VLAN.
-    pattern: "^[a-z][a-z0-9-]*$"
   proxmox_sdn_vlan_id:
     type: string
     description: VLAN ID rendered from config/base/network.yaml; validated as an integer there.
