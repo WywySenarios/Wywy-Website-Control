@@ -45,9 +45,14 @@ Env files apply in this order, highest priority first:
 3. `config/.env.dev`
 4. `config/.env`
 
-Some secrets are sops-encrypted under `secrets/<env>/` (currently `secrets/dev/`) and `secrets/shared/`.
+Some secrets are sops-encrypted under `secrets/<env>/` and `secrets/shared/`.
 
 Ansible configuration lives in `ansible/inventory/<env>/group_vars/` as plain `*.yaml` and encrypted `*.sops.yaml` files.
+
+The Jenkins PAT (`k8s/<env>/jenkins/secrets/github-pat.sops.yaml`) must be manually created with these repository permissions (on all repositories):
+
+- Read access to code (content), metadata, and pull requests
+- Read and Write access to commit statuses and repository hooks
 
 ## Known Issues
 
