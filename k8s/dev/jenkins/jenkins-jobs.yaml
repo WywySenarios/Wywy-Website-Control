@@ -114,6 +114,19 @@ jobs:
             buildForkPRHead(false)
           }
         }
+        // Recursive submodule checkout.
+        configure {
+          def source = it / 'sources' / 'data' / 'jenkins.branch.BranchSource' / 'source'
+          def traits = source.appendNode('traits')
+          def branch = traits.appendNode('org.jenkinsci.plugins.github_branch_source.BranchDiscoveryTrait')
+          branch.appendNode('strategyId', 3)
+          def pr = traits.appendNode('org.jenkinsci.plugins.github_branch_source.OriginPullRequestDiscoveryTrait')
+          pr.appendNode('strategyId', 1)
+          def submodule = traits.appendNode('jenkins.plugins.git.traits.SubmoduleOptionTrait')
+          def extension = submodule.appendNode('extension', [class: 'hudson.plugins.git.extensions.impl.SubmoduleOption'])
+          extension.appendNode('recursiveSubmodules', true)
+          extension.appendNode('parentCredentials', true)
+        }
         factory {
           workflowBranchProjectFactory {
             scriptPath('Jenkinsfile')
