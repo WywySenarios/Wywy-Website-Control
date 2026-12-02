@@ -1,4 +1,4 @@
-openwrt_operator_mac: ENC[AES256_GCM,data:Ts4lMHkvLvgRQgWul0E/NrA=,iv:OPH3TURAK4CSZ+9EreaN7zbEDAcXMNSrEYqGcx+LBxQ=,tag:eo8Q0voq7bZ3J4dmt4NFLw==,type:str]
+openwrt_operator_mac: ENC[AES256_GCM,data:WG5RVxQ6wPNPXzaDB69ooFo=,iv:6JuvHOWcdXSnTgK0g6MPgGO03/m3wrxiNPMPy5QLoDw=,tag:97KEi/hjiLUTg7JjjRJ1aw==,type:str]
 openwrt_dhcp_default_duid: ENC[AES256_GCM,data:T1+T+pGQ2AvAkixx2UglHoA7dFe7iE/QwHvKunWDDMVnqMFY,iv:Y5EfgabH6z9aT4w2JnadoslCGVl11U6GTiZ6dopbfvE=,tag:XxUtIZXW30LMpgox1hfvgg==,type:str]
 openwrt_ula_prefix: ENC[AES256_GCM,data:egXgucYuCMayAbBsU/ArSGoD,iv:ru9yx5Wl7u5WEubRaZHOOIfop9q7tW2f9VY0vMOxQzw=,tag:YY7+KXnYfiHqKnL/nyLIOQ==,type:str]
 sops:
@@ -12,7 +12,7 @@ sops:
             j+5v2O08elRiyuBZnHTC7J7++INMo698YuzxmAEKRtpcDtBAgM+fqw==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1w8evjqdz8f5zqa9d23dnjz88wqz070e3e40w3agdlj76shjun3sqwe37yy
-    lastmodified: "2026-11-26T02:09:06Z"
-    mac: ENC[AES256_GCM,data:W8E9cYMqR3aiBXZmXvlQhm0zrxMBiYzN+si7kST/VYoHwIr5oe/yp9gEhSqK7Qfo8PyejONOBKH2J2rapVH7Q+FwoIxxYVSoHvdZiblOjmP2VH5INSBcNv5j6w1iXDWlR3rwYqduLw6eOGqHUrr/ytkCgVCNSflsFGsRy2yqGgQ=,iv:Mk/d9pMJTaCyOH8uLb4rLpHGCyMzuwQEMXFmr4zzVUk=,tag:qzzb87SCeoDvcjk5T++Csw==,type:str]
+    lastmodified: "2026-12-02T04:53:50Z"
+    mac: ENC[AES256_GCM,data:J41NZVpI2E9+Szh8gTTNLyGH353D/0czf0rXpL5JkDmroEM9nm0vOc0WWCb23D1PvIfMbhBOwW+hEDi2wYSAFIO55nGRrsSckXrU9xtmn3PnrqnJelhG+adj2XtcgFYnRizkvUD2JLqkTNzRuLfGw4CIARyqf9md+HW1G1doq54=,iv:uWTT8hZabRmPavhhEjiPLjKIa7Xu3qWTONwmKtApu7w=,tag:6gdqUgYNMogyML1a0MH/QQ==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3
