@@ -30,6 +30,7 @@ pipeline {
     }
 
     stage('tofu-checks') {
+      agent { label 'tofu' }
       steps {
         withChecks('tofu-checks') {
           sh 'scripts/tests/terraform/fmt.sh'
