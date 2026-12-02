@@ -180,6 +180,28 @@ jenkins:
                 resourceLimitCpu: "2"
                 resourceLimitMemory: 2Gi
                 resourceLimitEphemeralStorage: 10Gi
+          - name: debian
+            label: debian
+            serviceAccount: jenkins-agent
+            nodeUsageMode: NORMAL
+            instanceCap: 2
+            idleMinutes: 5
+            activeDeadlineSeconds: 3600
+            yaml: |
+              metadata:
+                labels:
+                  app: jenkins-agent
+            containers:
+              - name: jnlp
+                image: registry.internal:5000/jenkins-agent-debian:3391.va_37fa_a_305d6d-5
+                alwaysPullImage: true
+                workingDir: /home/jenkins/agent
+                resourceRequestCpu: 500m
+                resourceRequestMemory: 1Gi
+                resourceRequestEphemeralStorage: 10Gi
+                resourceLimitCpu: "2"
+                resourceLimitMemory: 4Gi
+                resourceLimitEphemeralStorage: 20Gi
           - name: uv
             label: uv
             serviceAccount: jenkins-agent

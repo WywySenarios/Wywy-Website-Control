@@ -17,6 +17,7 @@
     betterleaks_sha256: "f8b185a39ffcece2a1ca82bf3a4e7435cd81963ffd16b7a9128daf75f35f6de7"
     tofu_version: "1.13.11"
     tofu_sha256: "3bbd03884e96daa05e11c94ae3d785ba4506d945993c636868eb9b847e3298ba"
+    debian_version: "13.8"
     kind_version: "v0.33.0"
     kubectl_version: "v1.37.1"
     kustomize_version: "5.8.3"
@@ -34,6 +35,7 @@
     agent_image: "{{ registry }}/jenkins-agent:{{ agent_version }}"
     betterleaks_image: "{{ registry }}/jenkins-agent-betterleaks:{{ agent_version }}"
     tofu_image: "{{ registry }}/jenkins-agent-tofu:{{ agent_version }}"
+    debian_image: "{{ registry }}/jenkins-agent-debian:{{ agent_version }}"
     kind_image: "{{ registry }}/jenkins-agent-kind:{{ agent_version }}"
     manifests_image: "{{ registry }}/jenkins-agent-manifests:{{ agent_version }}"
 
@@ -142,6 +144,20 @@
           - "{{ control_dir }}/docker/jenkins-agent-tofu"
       changed_when: true
 
+    - name: Build the Jenkins debian agent image
+      ansible.builtin.command:
+        argv:
+          - docker
+          - build
+          - --build-arg
+          - "AGENT_VERSION={{ agent_version }}"
+          - --build-arg
+          - "DEBIAN_VERSION={{ debian_version }}"
+          - -t
+          - "{{ debian_image }}"
+          - "{{ control_dir }}/docker/jenkins-agent-debian"
+      changed_when: true
+
     - name: Push the Jenkins images
       block:
         - name: Create a temporary Docker config on tmpfs
@@ -185,6 +201,7 @@
             - "{{ agent_image }}"
             - "{{ betterleaks_image }}"
             - "{{ tofu_image }}"
+            - "{{ debian_image }}"
             - "{{ kind_image }}"
             - "{{ manifests_image }}"
           environment:
