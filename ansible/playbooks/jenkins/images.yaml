@@ -18,6 +18,8 @@
     tofu_version: "1.13.11"
     tofu_sha256: "3bbd03884e96daa05e11c94ae3d785ba4506d945993c636868eb9b847e3298ba"
     debian_version: "13.8"
+    go_version: "1.27.4"
+    go_sha256: "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
     node_version: "26.14.0"
     node_sha256: "9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1"
     kind_version: "v0.33.0"
@@ -38,6 +40,7 @@
     betterleaks_image: "{{ registry }}/jenkins-agent-betterleaks:{{ agent_version }}"
     tofu_image: "{{ registry }}/jenkins-agent-tofu:{{ agent_version }}"
     debian_image: "{{ registry }}/jenkins-agent-debian:{{ agent_version }}"
+    go_image: "{{ registry }}/jenkins-agent-go:{{ agent_version }}"
     npm_image: "{{ registry }}/jenkins-agent-npm:{{ agent_version }}"
     kind_image: "{{ registry }}/jenkins-agent-kind:{{ agent_version }}"
     manifests_image: "{{ registry }}/jenkins-agent-manifests:{{ agent_version }}"
@@ -161,6 +164,22 @@
           - "{{ control_dir }}/docker/jenkins-agent-debian"
       changed_when: true
 
+    - name: Build the Jenkins go agent image
+      ansible.builtin.command:
+        argv:
+          - docker
+          - build
+          - --build-arg
+          - "AGENT_VERSION={{ agent_version }}"
+          - --build-arg
+          - "GO_VERSION={{ go_version }}"
+          - --build-arg
+          - "GO_SHA256={{ go_sha256 }}"
+          - -t
+          - "{{ go_image }}"
+          - "{{ control_dir }}/docker/jenkins-agent-go"
+      changed_when: true
+
     - name: Build the Jenkins npm agent image
       ansible.builtin.command:
         argv:
@@ -221,6 +240,7 @@
             - "{{ betterleaks_image }}"
             - "{{ tofu_image }}"
             - "{{ debian_image }}"
+            - "{{ go_image }}"
             - "{{ npm_image }}"
             - "{{ kind_image }}"
             - "{{ manifests_image }}"
