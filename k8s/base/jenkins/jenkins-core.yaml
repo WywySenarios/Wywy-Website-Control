@@ -202,6 +202,28 @@ jenkins:
                 resourceLimitCpu: "2"
                 resourceLimitMemory: 4Gi
                 resourceLimitEphemeralStorage: 20Gi
+          - name: python
+            label: python
+            serviceAccount: jenkins-agent
+            nodeUsageMode: NORMAL
+            instanceCap: 3
+            idleMinutes: 5
+            activeDeadlineSeconds: 3600
+            yaml: |
+              metadata:
+                labels:
+                  app: jenkins-agent
+            containers:
+              - name: jnlp
+                image: registry.internal:5000/jenkins-agent-python:3391.va_37fa_a_305d6d-5
+                alwaysPullImage: true
+                workingDir: /home/jenkins/agent
+                resourceRequestCpu: 250m
+                resourceRequestMemory: 512Mi
+                resourceRequestEphemeralStorage: 5Gi
+                resourceLimitCpu: "2"
+                resourceLimitMemory: 2Gi
+                resourceLimitEphemeralStorage: 10Gi
           - name: go
             label: go
             serviceAccount: jenkins-agent

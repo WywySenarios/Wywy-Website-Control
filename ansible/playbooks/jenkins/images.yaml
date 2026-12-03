@@ -40,6 +40,7 @@
     betterleaks_image: "{{ registry }}/jenkins-agent-betterleaks:{{ agent_version }}"
     tofu_image: "{{ registry }}/jenkins-agent-tofu:{{ agent_version }}"
     debian_image: "{{ registry }}/jenkins-agent-debian:{{ agent_version }}"
+    python_image: "{{ registry }}/jenkins-agent-python:{{ agent_version }}"
     go_image: "{{ registry }}/jenkins-agent-go:{{ agent_version }}"
     npm_image: "{{ registry }}/jenkins-agent-npm:{{ agent_version }}"
     kind_image: "{{ registry }}/jenkins-agent-kind:{{ agent_version }}"
@@ -164,6 +165,18 @@
           - "{{ control_dir }}/docker/jenkins-agent-debian"
       changed_when: true
 
+    - name: Build the Jenkins python agent image
+      ansible.builtin.command:
+        argv:
+          - docker
+          - build
+          - --build-arg
+          - "AGENT_VERSION={{ agent_version }}"
+          - -t
+          - "{{ python_image }}"
+          - "{{ control_dir }}/docker/jenkins-agent-python"
+      changed_when: true
+
     - name: Build the Jenkins go agent image
       ansible.builtin.command:
         argv:
@@ -240,6 +253,7 @@
             - "{{ betterleaks_image }}"
             - "{{ tofu_image }}"
             - "{{ debian_image }}"
+            - "{{ python_image }}"
             - "{{ go_image }}"
             - "{{ npm_image }}"
             - "{{ kind_image }}"
