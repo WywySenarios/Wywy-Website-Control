@@ -28,7 +28,7 @@ For your homelab setup:
 6. Install the Ansible toolchain:
 
    ```bash
-   scripts/install/ansible.sh
+   make ansible
    ```
 
 7. Run all the Ansible playbooks and Terraform suites as you see fit! `ansible/playbooks/` and `terraform/` have README's in some subdirectories to give you an idea of what to run in what order.

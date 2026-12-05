@@ -15,7 +15,7 @@ repos:
         entry: make -C test/ansible lint
         language: system
         pass_filenames: false
-        files: &ansible-files ^(ansible/|scripts/install/ansible|test/ansible)
+        files: &ansible-files ^(ansible/|Makefile|test/ansible)
       - id: ansible-ruff
         name: ruff
         entry: make -C test/ansible ruff

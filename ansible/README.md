@@ -6,10 +6,10 @@ To install Ansible:
 
 ```bash
 # from the repository root
-scripts/install/ansible.sh
+make ansible
 
 # from ansible/
-../scripts/install/ansible.sh
+make -C .. ansible
 ```
 
 ## Usage

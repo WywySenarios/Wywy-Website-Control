@@ -81,9 +81,7 @@ def check_collections() -> None:
     ]
     if missing:
         problem = (
-            "Ansible collections are not installed: "
-            f"{', '.join(missing)}. Run scripts/install/ansible.sh from the "
-            "repository root."
+            f"Ansible collections are not installed: {', '.join(missing)}."
         )
         raise SystemExit(problem)
 

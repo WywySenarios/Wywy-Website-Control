@@ -19,7 +19,7 @@ pipeline {
     stage('ansible-code-check') {
       steps {
         withChecks('ansible-code-check') {
-          sh './scripts/install/ansible.sh'
+          sh 'make ansible'
           sh 'make -C test/ansible lint'
           sh 'make -C test/ansible ruff'
           sh 'make -C test/ansible syntax'
