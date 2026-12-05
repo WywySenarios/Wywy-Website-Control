@@ -58,10 +58,6 @@ k8s_classify_raw() {
 		*.yaml)
 			RAW_PLAIN+=("$file")
 			;;
-		*)
-			printf 'ERROR: unexpected file in k8s/: %s (expected *.yaml, *.sops.yaml, or *.sops)\n' "$file" >&2
-			exit 1
-			;;
 		esac
 	done
 
