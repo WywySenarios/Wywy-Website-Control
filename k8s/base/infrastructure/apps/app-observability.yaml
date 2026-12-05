@@ -24,6 +24,9 @@ spec:
     - repoURL: https://github.com/WywySenarios/Wywy-Website-Control.git
       targetRevision: main
       path: k8s/prod/cloudflared/observability
+    - repoURL: https://github.com/WywySenarios/Wywy-Website-Control.git
+      targetRevision: main
+      path: k8s/base/observability/dashboards
   destination:
     server: https://kubernetes.default.svc
     namespace: observability
