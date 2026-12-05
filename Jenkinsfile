@@ -20,11 +20,11 @@ pipeline {
       steps {
         withChecks('ansible-code-check') {
           sh './scripts/install/ansible.sh'
-          sh 'scripts/tests/ansible/lint.sh'
-          sh 'scripts/tests/ansible/ruff.sh'
-          sh 'scripts/tests/ansible/syntax.sh'
-          sh 'scripts/tests/ansible/pytest.sh'
-          sh 'scripts/tests/ansible/mypy.sh'
+          sh 'make -C test/ansible lint'
+          sh 'make -C test/ansible ruff'
+          sh 'make -C test/ansible syntax'
+          sh 'make -C test/ansible pytest'
+          sh 'make -C test/ansible mypy'
         }
       }
     }
@@ -33,9 +33,9 @@ pipeline {
       agent { label 'tofu' }
       steps {
         withChecks('tofu-checks') {
-          sh 'scripts/tests/terraform/fmt.sh'
-          sh 'scripts/tests/terraform/validate.sh'
-          sh 'scripts/tests/terraform/test.sh'
+          sh 'make -C test/terraform fmt'
+          sh 'make -C test/terraform validate'
+          sh 'make -C test/terraform test'
         }
       }
     }
@@ -44,10 +44,10 @@ pipeline {
       agent { label 'manifests' }
       steps {
         withChecks('k8s-manifests') {
-          sh 'scripts/tests/k8s-yaml.sh'
-          sh 'scripts/tests/k8s-schema.sh'
-          sh 'scripts/tests/k8s-sops.sh'
-          sh 'scripts/tests/k8s-policy.sh'
+          sh 'make -C test/k8s yaml'
+          sh 'make -C test/k8s schema'
+          sh 'make -C test/k8s sops'
+          sh 'make -C test/k8s policy'
         }
       }
     }

@@ -12,31 +12,31 @@ repos:
     hooks:
       - id: ansible-lint
         name: ansible-lint
-        entry: scripts/tests/ansible/lint.sh
+        entry: make -C test/ansible lint
         language: system
         pass_filenames: false
-        files: &ansible-files ^(ansible/|scripts/(install|tests)/ansible)
+        files: &ansible-files ^(ansible/|scripts/install/ansible|test/ansible)
       - id: ansible-ruff
         name: ruff
-        entry: scripts/tests/ansible/ruff.sh
+        entry: make -C test/ansible ruff
         language: system
         pass_filenames: false
         files: *ansible-files
       - id: ansible-mypy
         name: mypy
-        entry: scripts/tests/ansible/mypy.sh
+        entry: make -C test/ansible mypy
         language: system
         pass_filenames: false
         files: *ansible-files
       - id: ansible-syntax
         name: ansible-playbook --syntax-check
-        entry: scripts/tests/ansible/syntax.sh
+        entry: make -C test/ansible syntax
         language: system
         pass_filenames: false
         files: *ansible-files
       - id: ansible-pytest
         name: pytest
-        entry: scripts/tests/ansible/pytest.sh
+        entry: make -C test/ansible pytest
         language: system
         pass_filenames: false
-        files: &pytest-files ^(ansible/|config/|terraform/|scripts/tests/ansible)
+        files: &pytest-files ^(ansible/|config/|terraform/|test/ansible)

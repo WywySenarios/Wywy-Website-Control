@@ -22,6 +22,7 @@ RUN apt-get update \
         iptables \
         iproute2 \
         kmod \
+        make \
         procps \
         python3 \
         python3-venv \

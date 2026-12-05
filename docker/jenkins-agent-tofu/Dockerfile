@@ -11,6 +11,7 @@ RUN apt-get update \
         ca-certificates \
         curl \
         git \
+        make \
         unzip \
     && rm -rf /var/lib/apt/lists/*
 

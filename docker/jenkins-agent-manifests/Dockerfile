@@ -17,6 +17,7 @@ RUN apt-get update \
         ca-certificates \
         curl \
         git \
+        make \
         python3 \
         python3-venv \
         tar \
