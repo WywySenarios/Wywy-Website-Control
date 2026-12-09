@@ -33,6 +33,18 @@ For your homelab setup:
 
 7. Run all the Ansible playbooks and Terraform suites as you see fit! `ansible/playbooks/` and `terraform/` have README's in some subdirectories to give you an idea of what to run in what order.
 
+### Mise
+
+You will need to run `mise trust` to trust this repo's mise configuration.
+
+Run something:
+
+```sh
+mise run <service>:<target> <args...>
+```
+
+The implementation for the mise-task invoked by the command above is at `mise-tasks/<service>/<target>`.
+
 ## Configuration
 
 Environment-dependent values live under `config/`.

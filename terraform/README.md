@@ -10,7 +10,7 @@ Root configuration for every Terraform-managed system.
 | `cloudflare/` | Cloudflare tunnel and DNS module, called from `main.tf` |
 | `tests/`      | Root-module tests                                       |
 
-Each domain is a child module called from `main.tf`, not a separate root with its own state. `scripts/terraform.sh --dev apply` covers every domain in one state and one lock.
+Each domain is a child module called from `main.tf`.
 
 ## Providers
 
@@ -29,10 +29,11 @@ The Proxmox provider reads its connection settings from the environment:
 The Cloudflare provider reads `CLOUDFLARE_API_TOKEN`. The account and zone IDs
 are passed as Terraform variables.
 
-Run OpenTofu through the entrypoint:
+Run OpenTofu through mise:
 
 ```bash
-scripts/terraform.sh --dev plan
+mise run terraform:init
+mise run terraform:dev plan
 ```
 
 The entrypoint defaults the Proxmox endpoint to
@@ -102,19 +103,19 @@ record_id="$(curl -fsS --get \
   "https://api.cloudflare.com/client/v4/zones/$zone_id/dns_records" \
   | jq -r '.result[0].id')"
 
-scripts/terraform.sh --dev import \
+mise run terraform:dev import \
   'module.cloudflare.cloudflare_zero_trust_tunnel_cloudflared.this["immich-dev"]' \
   "$account_id/$tunnel_id"
-scripts/terraform.sh --dev import \
+mise run terraform:dev import \
   'module.cloudflare.cloudflare_zero_trust_tunnel_cloudflared_config.this["immich-dev"]' \
   "$account_id/$tunnel_id"
-scripts/terraform.sh --dev import \
+mise run terraform:dev import \
   'module.cloudflare.cloudflare_dns_record.this["immich-dev"]' \
   "$zone_id/$record_id"
 ```
 
 Repeat for each tunnel in `terraform/cloudflare/env/dev/cloudflare.yaml`.
-Confirm that `scripts/terraform.sh --dev plan` reports no changes before
+Confirm that `mise run terraform:dev plan` reports no changes before
 applying.
 
 ## State

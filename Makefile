@@ -18,4 +18,3 @@ ansible:
 	uv sync --directory "$(ANSIBLE_DIR)" --locked
 	export ANSIBLE_COLLECTIONS_PATH="$(COLLECTIONS_DIR)"
 	uv run --project "$(ANSIBLE_DIR)" ansible-galaxy collection install -p "$(COLLECTIONS_DIR)" -r "$(ANSIBLE_DIR)/requirements.yaml"
-
