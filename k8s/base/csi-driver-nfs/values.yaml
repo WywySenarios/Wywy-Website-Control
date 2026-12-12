@@ -49,3 +49,11 @@ storageClasses:
     volumeBindingMode: Immediate
     mountOptions:
       - nfsvers=4.1
+  - name: nfs-anki-sync
+    parameters:
+      server: files.internal
+      share: /srv/nfs/anki-sync
+    reclaimPolicy: Retain
+    volumeBindingMode: Immediate
+    mountOptions:
+      - nfsvers=4.1

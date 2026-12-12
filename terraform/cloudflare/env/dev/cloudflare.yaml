@@ -31,3 +31,7 @@ public_hosts:
     hostname: jenkins-dev.ericzhu.me
     namespace: jenkins
     service: http://jenkins.jenkins.svc.cluster.local:8080
+  anki-sync-dev:
+    hostname: anki-sync-dev.ericzhu.me
+    namespace: anki-sync
+    service: http://anki-sync.anki-sync.svc.cluster.local:80

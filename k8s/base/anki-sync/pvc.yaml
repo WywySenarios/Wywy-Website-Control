@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: anki-sync-data
+  labels:
+    app: anki-sync
+spec:
+  storageClassName: nfs-anki-sync
+  accessModes:
+    - ReadWriteMany
+  # I make the bold claim that Anki probably won't use a lot of storage.
+  resources:
+    requests:
+      storage: 10Gi
