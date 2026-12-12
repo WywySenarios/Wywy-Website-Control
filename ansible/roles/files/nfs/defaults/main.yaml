@@ -39,3 +39,7 @@ nfs_services:
     uid: 3005
     gid: 3005
     quota: 32G
+  - name: anki-sync
+    uid: 3006
+    gid: 3006
+    quota: 10G

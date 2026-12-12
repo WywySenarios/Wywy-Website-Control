@@ -466,3 +466,37 @@ jobs:
           }
         }
       }
+
+  - script: |
+      multibranchPipelineJob('wywy-anki') {
+        branchSources {
+          github {
+            id('wywy-anki')
+            scanCredentialsId('github-pat')
+            repoOwner('WywySenarios')
+            repository('wywy-anki')
+            includes('dev main PR-*')
+            buildOriginBranch(true)
+            buildOriginBranchWithPR(true)
+            buildOriginPRMerge(true)
+            buildOriginPRHead(false)
+            buildForkPRMerge(false)
+            buildForkPRHead(false)
+          }
+        }
+        factory {
+          workflowBranchProjectFactory {
+            scriptPath('Jenkinsfile')
+          }
+        }
+        orphanedItemStrategy {
+          discardOldItems {
+            numToKeep(20)
+          }
+        }
+        triggers {
+          periodicFolderTrigger {
+            interval('15')
+          }
+        }
+      }
