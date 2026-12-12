@@ -48,166 +48,105 @@
 
   tasks:
     - name: Build the Jenkins controller image
-      ansible.builtin.command:
-        argv:
-          - docker
-          - build
-          - --build-arg
-          - "JENKINS_VERSION={{ jenkins_version }}"
-          - -t
-          - "{{ jenkins_image }}"
-          - "{{ control_dir }}/docker/jenkins"
-      changed_when: true
+      community.docker.docker_image_build:
+        name: "{{ jenkins_image }}"
+        path: "{{ control_dir }}/docker/jenkins"
+        args:
+          JENKINS_VERSION: "{{ jenkins_version }}"
+        rebuild: always
 
     - name: Build the Jenkins agent image
-      ansible.builtin.command:
-        argv:
-          - docker
-          - build
-          - --build-arg
-          - "AGENT_VERSION={{ agent_version }}"
-          - --build-arg
-          - "DOCKER_VERSION={{ docker_version }}"
-          - --build-arg
-          - "COMPOSE_VERSION={{ compose_version }}"
-          - --build-arg
-          - "BETTERLEAKS_VERSION={{ betterleaks_version }}"
-          - -t
-          - "{{ agent_image }}"
-          - "{{ control_dir }}/docker/jenkins-agent"
-      changed_when: true
+      community.docker.docker_image_build:
+        name: "{{ agent_image }}"
+        path: "{{ control_dir }}/docker/jenkins-agent"
+        args:
+          AGENT_VERSION: "{{ agent_version }}"
+          DOCKER_VERSION: "{{ docker_version }}"
+          COMPOSE_VERSION: "{{ compose_version }}"
+          BETTERLEAKS_VERSION: "{{ betterleaks_version }}"
+        rebuild: always
 
     - name: Build the Jenkins betterleaks agent image
-      ansible.builtin.command:
-        argv:
-          - docker
-          - build
-          - --build-arg
-          - "AGENT_VERSION={{ agent_version }}"
-          - --build-arg
-          - "BETTERLEAKS_VERSION={{ betterleaks_version }}"
-          - --build-arg
-          - "BETTERLEAKS_SHA256={{ betterleaks_sha256 }}"
-          - -t
-          - "{{ betterleaks_image }}"
-          - "{{ control_dir }}/docker/jenkins-agent-betterleaks"
-      changed_when: true
+      community.docker.docker_image_build:
+        name: "{{ betterleaks_image }}"
+        path: "{{ control_dir }}/docker/jenkins-agent-betterleaks"
+        args:
+          AGENT_VERSION: "{{ agent_version }}"
+          BETTERLEAKS_VERSION: "{{ betterleaks_version }}"
+          BETTERLEAKS_SHA256: "{{ betterleaks_sha256 }}"
+        rebuild: always
 
     - name: Build the Jenkins kind agent image
-      ansible.builtin.command:
-        argv:
-          - docker
-          - build
-          - --build-arg
-          - "AGENT_VERSION={{ agent_version }}"
-          - --build-arg
-          - "KIND_VERSION={{ kind_version }}"
-          - --build-arg
-          - "KUBECTL_VERSION={{ kubectl_version }}"
-          - -t
-          - "{{ kind_image }}"
-          - "{{ control_dir }}/docker/jenkins-agent-kind"
-      changed_when: true
+      community.docker.docker_image_build:
+        name: "{{ kind_image }}"
+        path: "{{ control_dir }}/docker/jenkins-agent-kind"
+        args:
+          AGENT_VERSION: "{{ agent_version }}"
+          KIND_VERSION: "{{ kind_version }}"
+          KUBECTL_VERSION: "{{ kubectl_version }}"
+        rebuild: always
 
     - name: Build the Jenkins manifests agent image
-      ansible.builtin.command:
-        argv:
-          - docker
-          - build
-          - --build-arg
-          - "AGENT_VERSION={{ agent_version }}"
-          - --build-arg
-          - "KUSTOMIZE_VERSION={{ kustomize_version }}"
-          - --build-arg
-          - "KUSTOMIZE_SHA256={{ kustomize_sha256 }}"
-          - --build-arg
-          - "KUBECONFORM_VERSION={{ kubeconform_version }}"
-          - --build-arg
-          - "KUBECONFORM_SHA256={{ kubeconform_sha256 }}"
-          - --build-arg
-          - "KUBE_LINTER_VERSION={{ kube_linter_version }}"
-          - --build-arg
-          - "KUBE_LINTER_SHA256={{ kube_linter_sha256 }}"
-          - --build-arg
-          - "YAMLLINT_VERSION={{ yamllint_version }}"
-          - -t
-          - "{{ manifests_image }}"
-          - "{{ control_dir }}/docker/jenkins-agent-manifests"
-      changed_when: true
+      community.docker.docker_image_build:
+        name: "{{ manifests_image }}"
+        path: "{{ control_dir }}/docker/jenkins-agent-manifests"
+        args:
+          AGENT_VERSION: "{{ agent_version }}"
+          KUSTOMIZE_VERSION: "{{ kustomize_version }}"
+          KUSTOMIZE_SHA256: "{{ kustomize_sha256 }}"
+          KUBECONFORM_VERSION: "{{ kubeconform_version }}"
+          KUBECONFORM_SHA256: "{{ kubeconform_sha256 }}"
+          KUBE_LINTER_VERSION: "{{ kube_linter_version }}"
+          KUBE_LINTER_SHA256: "{{ kube_linter_sha256 }}"
+          YAMLLINT_VERSION: "{{ yamllint_version }}"
+        rebuild: always
 
     - name: Build the Jenkins tofu agent image
-      ansible.builtin.command:
-        argv:
-          - docker
-          - build
-          - --build-arg
-          - "AGENT_VERSION={{ agent_version }}"
-          - --build-arg
-          - "TOFU_VERSION={{ tofu_version }}"
-          - --build-arg
-          - "TOFU_SHA256={{ tofu_sha256 }}"
-          - -t
-          - "{{ tofu_image }}"
-          - "{{ control_dir }}/docker/jenkins-agent-tofu"
-      changed_when: true
+      community.docker.docker_image_build:
+        name: "{{ tofu_image }}"
+        path: "{{ control_dir }}/docker/jenkins-agent-tofu"
+        args:
+          AGENT_VERSION: "{{ agent_version }}"
+          TOFU_VERSION: "{{ tofu_version }}"
+          TOFU_SHA256: "{{ tofu_sha256 }}"
+        rebuild: always
 
     - name: Build the Jenkins debian agent image
-      ansible.builtin.command:
-        argv:
-          - docker
-          - build
-          - --build-arg
-          - "AGENT_VERSION={{ agent_version }}"
-          - --build-arg
-          - "DEBIAN_VERSION={{ debian_version }}"
-          - -t
-          - "{{ debian_image }}"
-          - "{{ control_dir }}/docker/jenkins-agent-debian"
-      changed_when: true
+      community.docker.docker_image_build:
+        name: "{{ debian_image }}"
+        path: "{{ control_dir }}/docker/jenkins-agent-debian"
+        args:
+          AGENT_VERSION: "{{ agent_version }}"
+          DEBIAN_VERSION: "{{ debian_version }}"
+        rebuild: always
 
     - name: Build the Jenkins python agent image
-      ansible.builtin.command:
-        argv:
-          - docker
-          - build
-          - --build-arg
-          - "AGENT_VERSION={{ agent_version }}"
-          - -t
-          - "{{ python_image }}"
-          - "{{ control_dir }}/docker/jenkins-agent-python"
-      changed_when: true
+      community.docker.docker_image_build:
+        name: "{{ python_image }}"
+        path: "{{ control_dir }}/docker/jenkins-agent-python"
+        args:
+          AGENT_VERSION: "{{ agent_version }}"
+        rebuild: always
 
     - name: Build the Jenkins go agent image
-      ansible.builtin.command:
-        argv:
-          - docker
-          - build
-          - --build-arg
-          - "AGENT_VERSION={{ agent_version }}"
-          - --build-arg
-          - "GO_VERSION={{ go_version }}"
-          - --build-arg
-          - "GO_SHA256={{ go_sha256 }}"
-          - -t
-          - "{{ go_image }}"
-          - "{{ control_dir }}/docker/jenkins-agent-go"
-      changed_when: true
+      community.docker.docker_image_build:
+        name: "{{ go_image }}"
+        path: "{{ control_dir }}/docker/jenkins-agent-go"
+        args:
+          AGENT_VERSION: "{{ agent_version }}"
+          GO_VERSION: "{{ go_version }}"
+          GO_SHA256: "{{ go_sha256 }}"
+        rebuild: always
 
     - name: Build the Jenkins npm agent image
-      ansible.builtin.command:
-        argv:
-          - docker
-          - build
-          - --build-arg
-          - "AGENT_VERSION={{ agent_version }}"
-          - --build-arg
-          - "NODE_VERSION={{ node_version }}"
-          - --build-arg
-          - "NODE_SHA256={{ node_sha256 }}"
-          - -t
-          - "{{ npm_image }}"
-          - "{{ control_dir }}/docker/jenkins-agent-npm"
-      changed_when: true
+      community.docker.docker_image_build:
+        name: "{{ npm_image }}"
+        path: "{{ control_dir }}/docker/jenkins-agent-npm"
+        args:
+          AGENT_VERSION: "{{ agent_version }}"
+          NODE_VERSION: "{{ node_version }}"
+          NODE_SHA256: "{{ node_sha256 }}"
+        rebuild: always
 
     - name: Push the Jenkins images
       block:
@@ -227,26 +166,16 @@
             mode: "0700"
 
         - name: Authenticate to the internal registry
-          ansible.builtin.command:
-            argv:
-              - docker
-              - login
-              - --password-stdin
-              - -u
-              - "{{ registry_user }}"
-              - "{{ registry }}"
-            stdin: "{{ registry_password }}"
-          environment:
-            DOCKER_CONFIG: "{{ docker_config_dir.stdout | trim }}"
-          changed_when: true
+          community.docker.docker_login:
+            registry_url: "{{ registry }}"
+            username: "{{ registry_user }}"
+            password: "{{ registry_password }}"
+            config_path: "{{ docker_config_dir.stdout | trim }}/config.json"
           no_log: true
 
         - name: Push the Jenkins images
-          ansible.builtin.command:
-            argv:
-              - docker
-              - push
-              - "{{ item }}"
+          community.docker.docker_image_push:
+            name: "{{ item }}"
           loop:
             - "{{ jenkins_image }}"
             - "{{ agent_image }}"
@@ -260,7 +189,6 @@
             - "{{ manifests_image }}"
           environment:
             DOCKER_CONFIG: "{{ docker_config_dir.stdout | trim }}"
-          changed_when: true
 
       always:
         - name: Remove the temporary Docker config
