@@ -317,6 +317,11 @@ credentials:
               username: ${JENKINS_GITHUB_USER}
               password: ${JENKINS_GITHUB_PAT}
               description: GitHub PAT
+          - string:
+              scope: GLOBAL
+              id: github-pat-token
+              secret: ${JENKINS_GITHUB_PAT}
+              description: GitHub PAT (API token)
           - usernamePassword:
               scope: GLOBAL
               id: registry-creds

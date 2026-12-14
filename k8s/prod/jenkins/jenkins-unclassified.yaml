@@ -10,4 +10,4 @@ unclassified:
       - name: github.com
         apiUrl: https://api.github.com
         manageHooks: true
-        credentialsId: github-pat
+        credentialsId: github-pat-token
