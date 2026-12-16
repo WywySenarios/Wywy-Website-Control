@@ -257,39 +257,6 @@ jobs:
       }
 
   - script: |
-      multibranchPipelineJob('wc-tool-call') {
-        branchSources {
-          github {
-            id('wc-tool-call')
-            scanCredentialsId('github-pat')
-            repoOwner('WywySenarios')
-            repository('wc-tool-call')
-            buildOriginBranch(true)
-            buildOriginBranchWithPR(true)
-            buildOriginPRMerge(true)
-            buildOriginPRHead(false)
-            buildForkPRMerge(false)
-            buildForkPRHead(false)
-          }
-        }
-        factory {
-          workflowBranchProjectFactory {
-            scriptPath('Jenkinsfile')
-          }
-        }
-        orphanedItemStrategy {
-          discardOldItems {
-            numToKeep(20)
-          }
-        }
-        triggers {
-          periodicFolderTrigger {
-            interval('15')
-          }
-        }
-      }
-
-  - script: |
       multibranchPipelineJob('wc-fuse') {
         branchSources {
           github {
@@ -343,72 +310,6 @@ jobs:
             scanCredentialsId('github-pat')
             repoOwner('WywySenarios')
             repository('wc-fuse-client')
-            buildOriginBranch(true)
-            buildOriginBranchWithPR(true)
-            buildOriginPRMerge(true)
-            buildOriginPRHead(false)
-            buildForkPRMerge(false)
-            buildForkPRHead(false)
-          }
-        }
-        factory {
-          workflowBranchProjectFactory {
-            scriptPath('Jenkinsfile')
-          }
-        }
-        orphanedItemStrategy {
-          discardOldItems {
-            numToKeep(20)
-          }
-        }
-        triggers {
-          periodicFolderTrigger {
-            interval('15')
-          }
-        }
-      }
-
-  - script: |
-      multibranchPipelineJob('wc-chat-completions') {
-        branchSources {
-          github {
-            id('wc-chat-completions')
-            scanCredentialsId('github-pat')
-            repoOwner('WywySenarios')
-            repository('wc-chat-completions')
-            buildOriginBranch(true)
-            buildOriginBranchWithPR(true)
-            buildOriginPRMerge(true)
-            buildOriginPRHead(false)
-            buildForkPRMerge(false)
-            buildForkPRHead(false)
-          }
-        }
-        factory {
-          workflowBranchProjectFactory {
-            scriptPath('Jenkinsfile')
-          }
-        }
-        orphanedItemStrategy {
-          discardOldItems {
-            numToKeep(20)
-          }
-        }
-        triggers {
-          periodicFolderTrigger {
-            interval('15')
-          }
-        }
-      }
-
-  - script: |
-      multibranchPipelineJob('wc-prompt') {
-        branchSources {
-          github {
-            id('wc-prompt')
-            scanCredentialsId('github-pat')
-            repoOwner('WywySenarios')
-            repository('wc-prompt')
             buildOriginBranch(true)
             buildOriginBranchWithPR(true)
             buildOriginPRMerge(true)
