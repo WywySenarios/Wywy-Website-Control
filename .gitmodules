@@ -1,0 +1,4 @@
+[submodule "k8s/base/infrastructure/keda"]
+	path = k8s/base/infrastructure/keda
+	url = https://github.com/WywySenarios/wywy-keda.git
+	branch = main

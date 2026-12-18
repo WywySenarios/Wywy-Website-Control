@@ -13,6 +13,20 @@ For your homelab setup:
 - Multiple computers to run Proxmox VE
 - A dedicated router
 
+### Submodules
+
+This repo consumes shared modules as Git submodules. Clone recursively:
+
+```sh
+git clone --recurse-submodules https://github.com/WywySenarios/Wywy-Website-Control.git
+```
+
+For an existing checkout:
+
+```sh
+git submodule update --init --recursive
+```
+
 ## Usage
 
 1. Flash OpenWRT to your router

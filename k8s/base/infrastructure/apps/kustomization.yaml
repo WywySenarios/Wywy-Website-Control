@@ -15,3 +15,4 @@ resources:
   - app-nextcloud.yaml
   - app-observability.yaml
   - app-vaultwarden.yaml
+  - ../keda/k8s/base

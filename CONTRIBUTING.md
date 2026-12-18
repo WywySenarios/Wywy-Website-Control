@@ -12,6 +12,15 @@
 | `config/`  | Universal and per-service environment files, plus `config.yml`.            |
 | `secrets/` | sops-encrypted secrets (`dev/`, `shared/`).                                |
 
+## Submodules
+
+Shared infrastructure modules are tracked as Git submodules under `k8s/`.
+Initialize them after cloning or when switching branches:
+
+```sh
+git submodule update --init --recursive
+```
+
 ## Testing
 
 Testing entrypoints are Makefiles under `test/`.
