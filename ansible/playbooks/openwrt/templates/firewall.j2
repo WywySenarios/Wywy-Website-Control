@@ -54,6 +54,16 @@ config rule
 	option proto 'icmp'
 	option target 'ACCEPT'
 
+{% if wywy_env == 'dev' %}
+config rule
+	option name 'Allow-K8s-Dev-Node-From-SDN'
+	option src 'sdn'
+	option dest 'lan'
+	option dest_ip '{{ openwrt_operator_source }}'
+	option family 'ipv4'
+	option target 'ACCEPT'
+{% endif %}
+
 config rule
 	option name 'Allow-DHCP-Renew'
 	option src 'wan'

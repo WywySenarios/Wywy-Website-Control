@@ -11,3 +11,6 @@ patches:
       - op: replace
         path: /metadata/name
         value: wywy-dev
+      - op: add
+        path: /spec/sourceRepos/-
+        value: https://github.com/WywySenarios/wc.git

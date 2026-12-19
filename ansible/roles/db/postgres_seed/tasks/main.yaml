@@ -5,7 +5,7 @@
       - sops
       - -d
       - --extract
-      - '["stringData"]["password"]'
+      - "{{ postgres_seed_secret_extracts[item.key] | default(postgres_seed_default_extract) }}"
       - "{{ item.value }}"
   loop: "{{ postgres_seed_secrets | dict2items }}"
   loop_control:
@@ -54,6 +54,19 @@
   loop: "{{ postgres_seed_databases }}"
   loop_control:
     label: "{{ item.name }}"
+  become: true
+  become_user: postgres
+
+- name: Grant database privileges
+  community.postgresql.postgresql_privs:
+    database: "{{ item.database }}"
+    role: "{{ item.role }}"
+    privs: "{{ item.privs }}"
+    type: database
+    login_user: postgres
+  loop: "{{ postgres_seed_database_grants }}"
+  loop_control:
+    label: "{{ item.database }}: {{ item.role }}"
   become: true
   become_user: postgres
 

@@ -5,3 +5,5 @@ resources:
   - apps
   - project
   - app-image-updater.yaml
+  - app-wc-secrets.yaml
+  - app-wc.yaml
