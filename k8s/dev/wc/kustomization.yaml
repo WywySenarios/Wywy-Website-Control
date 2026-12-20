@@ -5,6 +5,7 @@ namespace: wc
 
 resources:
   - https://github.com/WywySenarios/wc.git//k8s/base?ref=main
+  - ../cloudflared/wc
 
 images:
   - name: wc-harness
@@ -56,7 +57,7 @@ patches:
         path: /spec/template/spec/containers/0/env/-
         value:
           name: BETTER_AUTH_URL
-          value: http://127.0.0.1:4321
+          value: https://wc-dev.ericzhu.me
   - target:
       kind: ScaledObject
       name: wc-harness
