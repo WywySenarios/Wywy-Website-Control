@@ -13,6 +13,8 @@
     agent_version: "3391.va_37fa_a_305d6d-5"
     docker_version: "29.6.2"
     compose_version: "5.4.0"
+    buildx_version: "0.39.1"
+    buildx_sha256: "903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4"
     betterleaks_version: "1.9.0"
     betterleaks_sha256: "f8b185a39ffcece2a1ca82bf3a4e7435cd81963ffd16b7a9128daf75f35f6de7"
     tofu_version: "1.13.11"
@@ -63,6 +65,8 @@
           AGENT_VERSION: "{{ agent_version }}"
           DOCKER_VERSION: "{{ docker_version }}"
           COMPOSE_VERSION: "{{ compose_version }}"
+          BUILDX_VERSION: "{{ buildx_version }}"
+          BUILDX_SHA256: "{{ buildx_sha256 }}"
           BETTERLEAKS_VERSION: "{{ betterleaks_version }}"
         rebuild: always
 

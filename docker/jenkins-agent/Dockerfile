@@ -4,12 +4,16 @@
 ARG AGENT_VERSION=3391.va_37fa_a_305d6d-5
 ARG DOCKER_VERSION=29.6.2
 ARG COMPOSE_VERSION=5.4.0
+ARG BUILDX_VERSION=0.39.1
+ARG BUILDX_SHA256=903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4
 FROM jenkins/inbound-agent:${AGENT_VERSION}-jdk21
 
 USER root
 
 ARG DOCKER_VERSION
 ARG COMPOSE_VERSION
+ARG BUILDX_VERSION
+ARG BUILDX_SHA256
 ARG BETTERLEAKS_VERSION=1.9.0
 
 RUN apt-get update \
@@ -43,11 +47,15 @@ RUN curl -fsSL -o /tmp/docker.tgz \
         docker/docker-proxy \
     && rm /tmp/docker.tgz
 
-# ── Docker Compose plugin ─────────────────────────────────────────────
+# ── Docker CLI plugins ────────────────────────────────────────────────
 RUN mkdir -p /usr/libexec/docker/cli-plugins \
     && curl -fsSL -o /usr/libexec/docker/cli-plugins/docker-compose \
         "https://github.com/docker/compose/releases/download/v${COMPOSE_VERSION}/docker-compose-linux-x86_64" \
-    && chmod +x /usr/libexec/docker/cli-plugins/docker-compose
+    && chmod +x /usr/libexec/docker/cli-plugins/docker-compose \
+    && curl -fsSL -o /usr/libexec/docker/cli-plugins/docker-buildx \
+        "https://github.com/docker/buildx/releases/download/v${BUILDX_VERSION}/buildx-v${BUILDX_VERSION}.linux-amd64" \
+    && echo "${BUILDX_SHA256}  /usr/libexec/docker/cli-plugins/docker-buildx" | sha256sum -c - \
+    && chmod +x /usr/libexec/docker/cli-plugins/docker-buildx
 
 # ── betterleaks ───────────────────────────────────────────────────────
 RUN curl -fsSL -o /tmp/betterleaks.tgz \
@@ -73,6 +81,8 @@ RUN mkdir -p /home/jenkins/agent \
 # Registry trust comes from the pod-mounted /etc/docker/certs.d/registry.internal:5000/ca.crt
 RUN mkdir -p /etc/docker
 COPY daemon.json /etc/docker/daemon.json
+
+ENV DOCKER_BUILDKIT=1
 
 COPY entrypoint-dind.sh /entrypoint-dind.sh
 RUN chmod +x /entrypoint-dind.sh
