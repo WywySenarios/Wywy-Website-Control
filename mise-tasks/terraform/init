@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Initialize the OpenTofu working directory."
+set -euo pipefail
+cd "$(dirname "$0")/../../terraform"
+exec tofu init "$@"

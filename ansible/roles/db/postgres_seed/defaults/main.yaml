@@ -1,10 +1,19 @@
 ---
+postgres_seed_default_extract: '["stringData"]["password"]'
+
 postgres_seed_secrets:
   master_db_migrator: "{{ control_dir }}/k8s/{{ wywy_env }}/master-database/secrets/migrator-password.sops.yaml"
   master_db_app: "{{ control_dir }}/k8s/{{ wywy_env }}/master-database/secrets/app-password.sops.yaml"
   immich: "{{ control_dir }}/k8s/{{ wywy_env }}/immich/secrets/immich-db-password.sops.yaml"
   vaultwarden: "{{ control_dir }}/k8s/{{ wywy_env }}/vaultwarden/secrets/vaultwarden-db-password.sops.yaml"
   nextcloud: "{{ control_dir }}/k8s/{{ wywy_env }}/nextcloud/secrets/nextcloud-db-password.sops.yaml"
+  wc_migrator: "{{ control_dir }}/k8s/{{ wywy_env }}/wc/secrets/wc-db.sops.yaml"
+  wc_app: "{{ control_dir }}/k8s/{{ wywy_env }}/wc/secrets/wc-db.sops.yaml"
+
+# Roles sharing a combined Secret override the default password extraction path.
+postgres_seed_secret_extracts:
+  wc_migrator: '["stringData"]["DATABASE_MIGRATOR_PASSWORD"]'
+  wc_app: '["stringData"]["DATABASE_APP_PASSWORD"]'
 
 postgres_seed_roles:
   - master_db_migrator
@@ -12,6 +21,8 @@ postgres_seed_roles:
   - immich
   - vaultwarden
   - nextcloud
+  - wc_migrator
+  - wc_app
 
 postgres_seed_databases:
   - name: wywywebsite
@@ -24,6 +35,13 @@ postgres_seed_databases:
     owner: vaultwarden
   - name: nextcloud
     owner: nextcloud
+  - name: wc
+    owner: wc_migrator
+
+postgres_seed_database_grants:
+  - database: wc
+    role: wc_app
+    privs: CONNECT
 
 postgres_seed_extensions:
   - db: wywywebsite

@@ -6,10 +6,10 @@ To install Ansible:
 
 ```bash
 # from the repository root
-scripts/install/ansible.sh
+make ansible
 
 # from ansible/
-../scripts/install/ansible.sh
+make -C .. ansible
 ```
 
 ## Usage
@@ -27,15 +27,3 @@ uv run wywy-ansible --dev|--prod path/to/playbook.yaml
 More information on what playbooks to run can be found at `playbooks/**/README.md`.
 
 Some playbooks (for example secret rotation) require a tag, passed in with `... --tags <tag>`.
-
-## Tests
-
-Run the Ansible checks from the repo root:
-
-```bash
-scripts/tests/ansible/pytest.sh
-scripts/tests/ansible/lint.sh
-scripts/tests/ansible/syntax.sh
-scripts/tests/ansible/ruff.sh
-scripts/tests/ansible/mypy.sh
-```

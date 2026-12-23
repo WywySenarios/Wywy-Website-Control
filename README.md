@@ -11,7 +11,21 @@ The operator machine needs to be set up with the `wywy-dotfiles` repo. It is ass
 For your homelab setup:
 
 - Multiple computers to run Proxmox VE
-- Preferrably a dedicated router
+- A dedicated router
+
+### Submodules
+
+This repo consumes shared modules as Git submodules. Clone recursively:
+
+```sh
+git clone --recurse-submodules https://github.com/WywySenarios/Wywy-Website-Control.git
+```
+
+For an existing checkout:
+
+```sh
+git submodule update --init --recursive
+```
 
 ## Usage
 
@@ -23,15 +37,27 @@ For your homelab setup:
 
 4. Gain SSH access with public key authentication to your OpenWRT router
 
-5. Reserve your IP address as expected by `config/base/network.yaml`
+5. Configure your router settings inside this repository.
 
 6. Install the Ansible toolchain:
 
    ```bash
-   scripts/install/ansible.sh
+   make ansible
    ```
 
 7. Run all the Ansible playbooks and Terraform suites as you see fit! `ansible/playbooks/` and `terraform/` have README's in some subdirectories to give you an idea of what to run in what order.
+
+### Mise
+
+You will need to run `mise trust` to trust this repo's mise configuration.
+
+Run something:
+
+```sh
+mise run <service>:<target> <args...>
+```
+
+The implementation for the mise-task invoked by the command above is at `mise-tasks/<service>/<target>`.
 
 ## Configuration
 
@@ -45,19 +71,16 @@ Env files apply in this order, highest priority first:
 3. `config/.env.dev`
 4. `config/.env`
 
-Some secrets are sops-encrypted under `secrets/<env>/` (currently `secrets/dev/`) and `secrets/shared/`.
+Some secrets are sops-encrypted under `secrets/<env>/` and `secrets/shared/`.
 
 Ansible configuration lives in `ansible/inventory/<env>/group_vars/` as plain `*.yaml` and encrypted `*.sops.yaml` files.
 
+The Jenkins PAT (`k8s/<env>/jenkins/secrets/github-pat.sops.yaml`) must be manually created with these repository permissions (on all repositories):
+
+- Read access to code (content), metadata, and pull requests
+- Read and Write access to commit statuses and repository hooks
+
 ## Known Issues
-
-Jenkins images playbook fails to resolve registry.internal. Currently /etc/hosts manual workaround is needed.
-
-kubectl does not work unless k8s-api.internal is manually defined in /etc/hosts.
-
-Some playbooks (particularily those generating certs) will ask for sudo password and this is not documented.
-
-Proxmox/cloud managed /etc/hosts blocks may override Ansible blocks. Outside-of-cluster DNS needs to happen soon.
 
 Postgres traffic is unencrypted. Clients authenticate with SCRAM, which protects the password, but queries and results travel in plaintext on the LAN. TLS is not configured.
 

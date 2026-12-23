@@ -12,12 +12,6 @@ k8s_api_vip: >-
   {{ (lookup('file', control_dir ~ '/config/base/network.yaml')
       | from_yaml).kubernetes.api_vip }}
 # Network contract. Values live in config/base/network.yaml.
-proxmox_sdn_zone: >-
-  {{ (lookup('file', control_dir ~ '/config/base/network.yaml')
-      | from_yaml).proxmox_sdn.zone }}
-proxmox_sdn_vnet: >-
-  {{ (lookup('file', control_dir ~ '/config/base/network.yaml')
-      | from_yaml).proxmox_sdn.vnet }}
 proxmox_sdn_vlan_id: >-
   {{ (lookup('file', control_dir ~ '/config/base/network.yaml')
       | from_yaml).proxmox_sdn.vlan_id }}

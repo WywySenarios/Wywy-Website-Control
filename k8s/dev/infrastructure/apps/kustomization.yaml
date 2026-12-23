@@ -165,6 +165,9 @@ patches:
       - op: replace
         path: /spec/sources/3/path
         value: k8s/dev/cloudflared/observability
+      - op: replace
+        path: /spec/sources/4/targetRevision
+        value: dev
 
   - target:
       kind: Application
@@ -173,6 +176,17 @@ patches:
       - op: replace
         path: /spec/source/path
         value: k8s/dev/vaultwarden
+      - op: replace
+        path: /spec/source/targetRevision
+        value: dev
+
+  - target:
+      kind: Application
+      name: anki-sync
+    patch: |-
+      - op: replace
+        path: /spec/source/path
+        value: k8s/dev/anki-sync
       - op: replace
         path: /spec/source/targetRevision
         value: dev

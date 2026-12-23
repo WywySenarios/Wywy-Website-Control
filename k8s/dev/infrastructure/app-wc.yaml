@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dev-wc
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argoproj.io
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: wywy-dev
+  source:
+    repoURL: https://github.com/WywySenarios/Wywy-Website-Control.git
+    targetRevision: dev
+    path: k8s/dev/wc
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: wc
+  syncPolicy:
+    automated:
+      prune: true
+    syncOptions:
+      - CreateNamespace=true

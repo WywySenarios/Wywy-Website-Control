@@ -251,6 +251,16 @@ resource "proxmox_virtual_environment_cluster_firewall_security_group" "k8s" {
     comment = "Kubernetes API from operator"
   }
 
+  dynamic "rule" {
+    for_each = var.environment == "dev" ? [1] : []
+    content {
+      type    = "in"
+      action  = "ACCEPT"
+      source  = "+operator"
+      comment = "All traffic from dev node (dev only)"
+    }
+  }
+
   # Calico uses IPIP (proto 4), BGP, and the kubelet/etcd ports between nodes.
   # Trust the node address sets rather than enumerating overlay ports.
   rule {

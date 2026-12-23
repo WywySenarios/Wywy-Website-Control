@@ -13,6 +13,7 @@ spec:
     - ghcr.io/immich-app/immich-charts
     - https://jellyfin.github.io/jellyfin-helm
     - https://prometheus-community.github.io/helm-charts
+    - https://kedacore.github.io/charts
   destinations:
     - server: https://kubernetes.default.svc
       name: in-cluster
@@ -38,4 +39,6 @@ spec:
       kind: ValidatingWebhookConfiguration
     - group: admissionregistration.k8s.io
       kind: MutatingWebhookConfiguration
+    - group: apiregistration.k8s.io
+      kind: APIService
   roles: []

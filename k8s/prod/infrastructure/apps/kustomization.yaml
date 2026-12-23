@@ -5,3 +5,12 @@ resources:
   - ../../../base/infrastructure/apps
 
 namePrefix: prod-
+
+patches:
+  - target:
+      kind: Application
+      name: keda
+    patch: |-
+      - op: replace
+        path: /spec/project
+        value: wywy-prod

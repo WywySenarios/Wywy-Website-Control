@@ -28,7 +28,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: jenkins
-          image: registry.internal:5000/jenkins:2.580.1-3
+          image: registry.internal:5000/jenkins:2.580.1-4
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

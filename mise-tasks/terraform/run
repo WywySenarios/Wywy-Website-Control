@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+#MISE description="Run OpenTofu with credentials injected."
+set -euo pipefail
+
+env="${1:-}"
+case "$env" in
+dev | prod) shift ;;
+*)
+	echo "usage: mise run terraform:run <dev|prod> [tofu arguments...]" >&2
+	exit 1
+	;;
+esac
+
+repo_root="$(cd "$(dirname "$0")/../.." && pwd)"
+secrets_dir="$repo_root/secrets/$env"
+
+export PROXMOX_VE_API_TOKEN="$(sops -d --output-type binary "$secrets_dir/proxmox/terraform.sops" | sed -n '1p' | tr -d '\r')"
+export CLOUDFLARE_API_TOKEN="$(sops -d --extract '["cloudflare_api_token"]' "$secrets_dir/cloudflare.sops.yaml" | tr -d '\r')"
+export TF_VAR_cloudflare_account_id="$(sops -d --extract '["cloudflare_account_id"]' "$secrets_dir/cloudflare.sops.yaml" | tr -d '\r')"
+export TF_VAR_cloudflare_zone_id="$(sops -d --extract '["cloudflare_zone_id"]' "$secrets_dir/cloudflare.sops.yaml" | tr -d '\r')"
+export TF_VAR_environment="$env"
+
+exec tofu -chdir="$repo_root/terraform" "$@"
