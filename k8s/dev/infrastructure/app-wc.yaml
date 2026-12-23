@@ -7,6 +7,10 @@ metadata:
     - resources-finalizer.argoproj.io
   annotations:
     argocd.argoproj.io/sync-wave: "1"
+    argocd-image-updater.argoproj.io/image-list: wcweb=registry.internal:5000/wc-web:dev
+    argocd-image-updater.argoproj.io/wcweb.update-strategy: digest
+    argocd-image-updater.argoproj.io/wcweb.kustomize.image-name: wc-web
+    argocd-image-updater.argoproj.io/write-back-method: argocd
 spec:
   project: wywy-dev
   source:
