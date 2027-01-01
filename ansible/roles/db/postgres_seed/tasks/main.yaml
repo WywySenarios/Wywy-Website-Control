@@ -1,15 +1,25 @@
 ---
+- name: Select the seed contracts for this environment
+  ansible.builtin.set_fact:
+    postgres_seed_active_apps: >-
+      {{ postgres_seed_apps
+         | selectattr('environments', 'contains', wywy_env)
+         | list }}
+
 - name: Read the role passwords from the ksops stores
   ansible.builtin.command:
     argv:
       - sops
       - -d
       - --extract
-      - "{{ postgres_seed_secret_extracts[item.key] | default(postgres_seed_default_extract) }}"
-      - "{{ item.value }}"
-  loop: "{{ postgres_seed_secrets | dict2items }}"
+      - "{{ item.extract | default(postgres_seed_default_extract) }}"
+      - "{{ item.path }}"
+  loop: >-
+    {{ postgres_seed_active_apps
+       | map(attribute='secrets', default=[])
+       | flatten(levels=1) }}
   loop_control:
-    label: "{{ item.key }}"
+    label: "{{ item.role }}"
   delegate_to: localhost
   changed_when: false
   no_log: true
@@ -18,7 +28,7 @@
 - name: Index the passwords by role name
   ansible.builtin.set_fact:
     postgres_seed_passwords: >-
-      {{ dict(postgres_seed_reads.results | map(attribute='item.key')
+      {{ dict(postgres_seed_reads.results | map(attribute='item.role')
       | zip(postgres_seed_reads.results | map(attribute='stdout'))) }}
   no_log: true
 
@@ -38,7 +48,10 @@
     password: "{{ postgres_seed_passwords[item] }}"
     role_attr_flags: LOGIN
     login_user: postgres
-  loop: "{{ postgres_seed_roles }}"
+  loop: >-
+    {{ postgres_seed_active_apps
+       | map(attribute='roles', default=[])
+       | flatten(levels=1) }}
   environment:
     # pg_hba requires scram-sha-256, so hash the password that way at creation.
     PGOPTIONS: "-c password_encryption=scram-sha-256"
@@ -51,7 +64,10 @@
     name: "{{ item.name }}"
     owner: "{{ item.owner }}"
     login_user: postgres
-  loop: "{{ postgres_seed_databases }}"
+  loop: >-
+    {{ postgres_seed_active_apps
+       | map(attribute='databases', default=[])
+       | flatten(levels=1) }}
   loop_control:
     label: "{{ item.name }}"
   become: true
@@ -64,7 +80,10 @@
     privs: "{{ item.privs }}"
     type: database
     login_user: postgres
-  loop: "{{ postgres_seed_database_grants }}"
+  loop: >-
+    {{ postgres_seed_active_apps
+       | map(attribute='grants', default=[])
+       | flatten(levels=1) }}
   loop_control:
     label: "{{ item.database }}: {{ item.role }}"
   become: true
@@ -76,7 +95,10 @@
     name: "{{ item.name }}"
     cascade: "{{ item.cascade | default(false) }}"
     login_user: postgres
-  loop: "{{ postgres_seed_extensions }}"
+  loop: >-
+    {{ postgres_seed_active_apps
+       | map(attribute='extensions', default=[])
+       | flatten(levels=1) }}
   loop_control:
     label: "{{ item.db }}: {{ item.name }}"
   become: true
