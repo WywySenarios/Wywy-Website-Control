@@ -2,42 +2,42 @@ ssh_public_keys:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHf7CfMWx/p6g04nbI5c1AKbRYx9FcZ7NfWuT3d5F9Pg
 
 registry_template:
-  node_name: proxmox-1
+  node_name: proxmox-4
 
 registry_vm:
-  node_name: proxmox-1
+  node_name: proxmox-4
   ipv4_address: 172.16.151.1
 
 database_template:
-  node_name: proxmox-2
+  node_name: proxmox-4
 
 database_vm:
-  node_name: proxmox-2
+  node_name: proxmox-4
   disk_size_gb: 114
   ipv4_address: 172.16.151.2
 
 files_template:
-  node_name: proxmox-3
+  node_name: proxmox-4
 
 files_vm:
-  node_name: proxmox-3
+  node_name: proxmox-4
   ipv4_address: 172.16.151.3
 
 k8s_worker_templates:
   k8s-worker-1:
     node_name: proxmox-1
-    memory_mb: 4096
-    cores: 2
+    memory_mb: 8192
+    cores: 4
     cpu_type: x86-64-v2-AES
   k8s-worker-2:
     node_name: proxmox-2
-    memory_mb: 4096
-    cores: 2
+    memory_mb: 8192
+    cores: 4
     cpu_type: x86-64-v2-AES
   k8s-worker-3:
     node_name: proxmox-3
-    memory_mb: 4096
-    cores: 2
+    memory_mb: 8192
+    cores: 4
     cpu_type: x86-64-v2-AES
 
 k8s_worker_vms:

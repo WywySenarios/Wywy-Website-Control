@@ -20,8 +20,8 @@ postgres_vchord_conf_dir: >-
 postgres_vchord_service: "{{ postgres_service | default('postgresql') }}"
 
 postgres_vchord_pgvector_package: "postgresql-{{ postgres_vchord_pg_version }}-pgvector"
-# Immich accepts pgvector >= 0.7 and < 0.9.
+# Immich accepts pgvector >= 0.7 and < 2.
 postgres_vchord_pgvector_min: "0.7"
-postgres_vchord_pgvector_max: "0.9"
+postgres_vchord_pgvector_max: "2"
 
 postgres_vchord_library: "vchord.so"

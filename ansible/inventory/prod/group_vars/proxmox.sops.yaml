@@ -1,22 +1,28 @@
 proxmox_nodes:
     proxmox-1.internal:
-        address: ENC[AES256_GCM,data:IeoVqQSdccbkYEJ50Q==,iv:QO9xAYK61txMO1xF2iU7jt5OydlWVjiNwR52ww46y/w=,tag:jysklI2bDkdHN6mEneHVPg==,type:str]
+        address: ENC[AES256_GCM,data:AFALciDox01Hhjhu+myC,iv:CwbRqhgeC7Wot07TAa4yyBHinlihmRDnW1XTYVsIxe0=,tag:W700Cl/7/u2+gQOnegtu2g==,type:str]
         nic: ENC[AES256_GCM,data:Zzlipg==,iv:FJBoLE5W2D5SpogurOXCLMWFIa+sahsEHIdw6QjKJKo=,tag:HPK0tSn196XzobIj9XhG8w==,type:str]
         disk_filter:
             key: ENC[AES256_GCM,data:sQN967wf,iv:XIOLcrw4DeAV68Pya+dHZSobviAmiR8P/LFQUY4GRvg=,tag:cWYFw5Gb7vOdjwFI0wobuw==,type:str]
             value: ENC[AES256_GCM,data:1ICAvt8mR0zBh+ClhoHURrFm8kYgJ25HjtsufTCOo0hs5OHX,iv:qqG0JdC9vvUiZ9vG3WkBnNl1VVBHP/T1PWi306DpPR4=,tag:1jOYWhR2ZyowU02Ux2eO/g==,type:str]
     proxmox-2.internal:
-        address: ENC[AES256_GCM,data:4Ex9A816GNsSfj3Gtw==,iv:N0q4SXBdIGfQg9unQ8nwH2A2P6YfD7q5xmzfORTm5CQ=,tag:1QSLwi4XOcOA2hJerWswUg==,type:str]
+        address: ENC[AES256_GCM,data:BwItuh1zdYsMQf4ESrB6,iv:cEd2/ch8ICKseXaXb+905S9tomv4+tWs7KqzIsKbX7g=,tag:kc4oOkzuIW7BDHU22j7ZJw==,type:str]
         nic: ENC[AES256_GCM,data:UColjQ==,iv:dZjmAqRTZA3NBR/cV8ZeALSsBc5Dg5W3c3aD6J9WL6w=,tag:zN9vz6LNcoOxNhJ3Hk3Erw==,type:str]
         disk_filter:
             key: ENC[AES256_GCM,data:fAwcUmcr,iv:TeWt6402d4y+dVpFrw9ozjELtI60wDxidredOwkJgiE=,tag:AUPXHUSFH4glP5JXYW5mzg==,type:str]
             value: ENC[AES256_GCM,data:gPfIDM0PC5/+RRWHte/Kx6Se,iv:lWJSLuYt5NjsJFYBy520Tmq6jPg9BlNdK4UWyqua/Fg=,tag:JBVV6Qycl+tiUq3bSpPTxA==,type:str]
     proxmox-3.internal:
-        address: ENC[AES256_GCM,data:Zn6wZinTs3OgFa9caQ==,iv:ULbIZO6PhpfmwiCTN0a7yiGo4YsLhnWOvUFfS4smMHQ=,tag:n/CqCJDegBeey3fFpqLcNg==,type:str]
+        address: ENC[AES256_GCM,data:hJL5rixQmGs8UGX3pYqS,iv:GjkjynBgNH3wdDIB8Buar7WLDcJKRzOh3gRiR6LEWZ8=,tag:taf/5Xw2mTPZgZIpC94nbg==,type:str]
         nic: ENC[AES256_GCM,data:iGH5Tg==,iv:1HEXs3j7XhN2ue2Q+MjiA6PAHZ5KqMjLDkJd+YdjrYA=,tag:+8fKM9ZVxAcbyks+2y7U6w==,type:str]
         disk_filter:
             key: ENC[AES256_GCM,data:U5hpWge0,iv:K+3kjSSYxctaTAvfIKiU4tbcw5X2bV/7tmH2WDNPTj0=,tag:ZGkt++i4vi35WN638BSz+w==,type:str]
             value: ENC[AES256_GCM,data:xkcs8XFgMHRX5utAoIu9IJ8a,iv:zLSTPK/iBdStJe/BwavDD6VGwR86A0KEX3nU/ZOgb5g=,tag:EdkrSG1KJoIKw6BGF/GLxQ==,type:str]
+    proxmox-4.internal:
+        address: ENC[AES256_GCM,data:nlxf8994yMOies3L48Ta,iv:PlY6/qggQlTVtnT5F3eOMIGW4PXxHIjFO13wFkvU3eg=,tag:hCGTGFzTP7pRqG2L95rU6A==,type:str]
+        nic: ENC[AES256_GCM,data:YJ5gkAPPfg==,iv:Q2dFPWI0fK694DUl2jpG9CnvO0B6lUB02Ne40HHxeuk=,tag:VTYbb4nd2j3zVWnb2ThOEw==,type:str]
+        disk_filter:
+            key: ENC[AES256_GCM,data:DqsorgFk,iv:Nu4QPQAKDEUl2WgGzWN4B6HlamUpwXtDULmHO8UaOvA=,tag:1kPuukOw793SUWqFs4XErQ==,type:str]
+            value: ENC[AES256_GCM,data:ERReweCCBQQWes2z+I40DL/pMntLO7VxAANxSPRA2Erdu5yt,iv:S+3afnKUqZqdzBdsAJ1NArpqAA3EIMQpclJx2mXgExo=,tag:p96NWDCVUVwN4hmC3cY6ig==,type:str]
 sops:
     age:
         - enc: |
@@ -28,7 +34,7 @@ sops:
             cPbSItePzzTo5H/1dWh6FDJSEC1gzplXH3RaUZROA6Vh+yiE7+r4GA==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1fvh4wmf8tz0a4znz0wy5lkmfpk43dwwawuvyng7z2tazcv8djahsk40y4l
-    lastmodified: "2026-11-07T21:59:26Z"
-    mac: ENC[AES256_GCM,data:fkZ1PP6eJJ6GEb6WGCw09Tz8hYEAqs6k91MOMNLTt0i1jt5Oo6W2P5+LgyQn9SPqXQSGQh+f8jGiulm5wC47pgLLvbRWdk8iLPr4w12obsOgNQg1XfM2XWQ1gMQ5/OOg5hwVVjcJ/cq4WGBEfnIPwF57RuOUXpb8veAA+moiJeA=,iv:pBfPdHRKtHrTbaoTlazQ5EQ8UYKGs0+hbYzXzlLLAcI=,tag:XFN1jCQlYjz92NDjMB3WMQ==,type:str]
+    lastmodified: "2026-12-28T04:28:44Z"
+    mac: ENC[AES256_GCM,data:sriYHR+95Qtecym9bVixAlc+LEo6kym2tiTBf5NMGCN5dh7G5z3f7SkjK24pQJGYb0fDw4P1BakivgxchVdlgDv0iicLbvVi06LOF/R4VC6OH2V6/27TB4tJ3ET9IO+oOnH8dESKlxej+pZSvfT9Tp1fPIN8uuCsF2rgnS6wyD8=,iv:a4AtQRiw7QU6/9efIpk9Cns8H1ONVvG2XoeaeKQ7wtE=,tag:U+KpY69m6j9c1nBHwhxpWg==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3

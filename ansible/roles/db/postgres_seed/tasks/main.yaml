@@ -22,7 +22,7 @@
     label: "{{ item.role }}"
   delegate_to: localhost
   changed_when: false
-  no_log: true
+  no_log: false
   register: postgres_seed_reads
 
 - name: Index the passwords by role name

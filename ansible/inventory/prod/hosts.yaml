@@ -12,6 +12,8 @@ all:
           ansible_user: root
         proxmox-3.internal:
           ansible_user: root
+        proxmox-4.internal:
+          ansible_user: root
     proxmox_cluster_leader:
       hosts:
         proxmox-1.internal:
@@ -25,13 +27,13 @@ all:
     proxmox_backup: {}
     db_pve:
       hosts:
-        proxmox-2.internal:
+        proxmox-4.internal:
     files_pve:
       hosts:
-        proxmox-3.internal:
+        proxmox-4.internal:
     registry_pve:
       hosts:
-        proxmox-1.internal:
+        proxmox-4.internal:
     db:
       hosts:
         db.internal:
